@@ -87,9 +87,9 @@ input[type=color]{height:40px;padding:4px}
   </div>
   <div class="section">
    <h2>电池显示</h2>
-   <div class="inline"><input id="showPercent" type="checkbox" checked><label for="showPercent">在电池图标内显示百分比</label></div>
-   <label for="battery">电量：<span id="batteryText">86%</span></label>
-   <input id="battery" type="range" min="0" max="100" value="86">
+   <div class="inline"><input id="showPercent" type="checkbox"><label for="showPercent">在电池图标内显示百分比</label></div>
+   <label for="battery">电量：<span id="batteryText">80%</span></label>
+   <input id="battery" type="range" min="0" max="100" value="80">
    <div class="inline" style="margin-top:12px"><input id="charging" type="checkbox"><label for="charging">显示充电闪电标记</label></div>
   </div>
   <div class="section">
@@ -188,7 +188,7 @@ function loadFile(file){
   $('ocr').disabled=false;$('reset').disabled=false;$('export').disabled=false;$('applyTime').disabled=false;
   const px=ctx.getImageData(Math.min(3,canvas.width-1),Math.min(3,canvas.height-1),1,1).data;
   const dark=px[0]*.2126+px[1]*.7152+px[2]*.0722<145;
-  $('appearance').value='auto';$('battery').value=86;$('batteryText').textContent='86%';
+  $('appearance').value='auto';$('battery').value=80;$('batteryText').textContent='80%';
   draw();say('截图已载入：'+canvas.width+' × '+canvas.height+' px。当前使用 iPhone 17 Pro 统一模板。');URL.revokeObjectURL(url);
  };
  im.onerror=function(){say('图片载入失败，请选择 PNG、JPG 或 WEBP。URL.revokeObjectURL(url)');};im.src=url;
